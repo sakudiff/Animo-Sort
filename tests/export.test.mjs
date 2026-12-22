@@ -354,3 +354,25 @@ test('the image hyphenates a word only when it is wider than its line', () => {
   assert.equal(lines.join('').replace(/-/g, ''), 'Introduction');
   assert.ok(lines.every((line) => measure(line, 10) <= 40), lines.join('|'));
 });
+
+test('a short late class outside the standard periods stays inside the timeline', () => {
+  const schedule = one([
+    meeting('LCASEAN', 'THE FILIPINO AND ASEAN', 450, 540, 'Online', '07:30 AM', '09:00 AM'),
+    meeting('THSST2', 'THESIS IN SOFTWARE TECHNOLOGY 2', 1260, 1290, 'Room not specified', '09:00 PM', '09:30 PM'),
+  ]);
+  const layout = getTimelineLayout(schedule, true);
+  assert.ok(layout.canvasStart <= 450, `timeline starts at ${layout.canvasStart}`);
+  assert.ok(layout.canvasEnd >= 1290, `timeline ends at ${layout.canvasEnd}`);
+  const late = layout.days.flatMap((day) => day.items).find((item) => item.meeting.courseCode === 'THSST2');
+  const bottom = layout.bodyTop + ((1290 - layout.canvasStart) / 60) * layout.hourHeight;
+  assert.ok(bottom <= layout.gridBottom + 0.01, 'the late class ends inside the grid');
+  assert.ok(layout.gridBottom <= layout.svgHeight);
+  assert.ok(late.text.time.includes('9:00 PM') && late.text.time.includes('9:30 PM'), late.text.time);
+  assertNothingCut(schedule);
+});
+
+test('a single letter wider than its line does not hang the wrap', () => {
+  const measure = (text, size) => String(text).length * size;
+  assert.deepEqual(wrapText('W', 5, 10, 500, measure), ['W']);
+  assert.deepEqual(wrapText('Wide', 5, 10, 500, measure), ['W-', 'i-', 'd-', 'e']);
+});

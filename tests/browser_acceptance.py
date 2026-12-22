@@ -423,7 +423,7 @@ def test_calendar_and_png_downloads(browser: Browser) -> None:
             page.locator("#download-png-btn").click()
         assert png_download.value.suggested_filename == "animo-sort-schedule.png"
         assert Path(png_download.value.path()).read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
-        page.locator("#toast-message").filter(has_text="Image saved to Downloads.").wait_for()
+        page.locator("#toast-message").filter(has_text="Image saved.").wait_for()
         assert page.locator("#download-png-btn").get_attribute("aria-disabled") is None
 
 

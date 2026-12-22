@@ -993,11 +993,6 @@ const BLOCK_SLACK = 1;
 const BELOW_GRID_ROOM = 120;
 let gridWidthObserver = null;
 
-function formatShortTime(minutes) {
-  const hours = Math.floor(minutes / 60) % 24;
-  return `${hours % 12 || 12}:${String(minutes % 60).padStart(2, '0')}`;
-}
-
 function formatHourLabel(minutes) {
   const hours = Math.floor(minutes / 60) % 24;
   const label = document.createElement('span');
@@ -1752,7 +1747,7 @@ async function saveScheduleImage() {
       theme: getPngTheme(),
       classStyle: document.documentElement.dataset.classStyle,
     });
-    showToast('Image saved to Downloads.');
+    showToast('Image saved.');
   } catch (error) {
     if (!(error instanceof Error)) throw error;
     showToast('The image could not be made. Please try again.', { kind: 'error' });

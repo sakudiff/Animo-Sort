@@ -257,7 +257,7 @@ function splitWord(word, maxWidth, size, weight, measure) {
   for (let at = cut; at > Math.max(1, cut - 3); at -= 1) {
     if (vowel.test(word[at - 1]) && /[a-z]/i.test(word[at]) && !vowel.test(word[at])) return at;
   }
-  return cut;
+  return Math.max(1, cut);
 }
 
 // Greedy word wrap, hyphenating a word only when it is wider than the line.
@@ -274,7 +274,7 @@ export function wrapText(text, maxWidth, size, weight, measure) {
     if (line) lines.push(line);
     line = '';
     let rest = word;
-    while (!fits(rest)) {
+    while (rest.length > 1 && !fits(rest)) {
       const cut = splitWord(rest, maxWidth, size, weight, measure);
       lines.push(`${rest.slice(0, cut)}-`);
       rest = rest.slice(cut);
