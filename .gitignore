@@ -19,3 +19,6 @@ Thumbs.db
 # Grill-me planning artifacts
 docs/grill-me-*/
 *_grill-me.md
+
+# Python caches
+__pycache__/

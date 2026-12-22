@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { getPairChoiceDraftPatch } from '../assets/js/app.js';
+import { formatCalendarDownloadStatus, getPairChoiceDraftPatch, isInAppBrowser } from '../assets/js/app.js';
 import {
   applySyncConflictChoice,
   createDefaultProfile,
@@ -86,4 +86,24 @@ test('an active Automatic reset still suppresses the untouched draft', () => {
     automaticReset: true,
     changedFields: new Set(['time']),
   }), {});
+});
+
+test('Facebook, Messenger and Instagram browsers are detected from the user agent', () => {
+  assert.equal(isInAppBrowser('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148 [FBAN/FBIOS;FBAV/450.0.0.0;FBBV/1]'), true);
+  assert.equal(isInAppBrowser('Mozilla/5.0 (Linux; Android 14) Chrome/124.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/460.0.0.0;]'), true);
+  assert.equal(isInAppBrowser('Mozilla/5.0 (iPhone) Mobile/15E148 Instagram 320.0.0.0'), true);
+  assert.equal(isInAppBrowser('Mozilla/5.0 (X11; Linux x86_64) Chrome/124.0 Safari/537.36'), false);
+  assert.equal(isInAppBrowser('Mozilla/5.0 (Macintosh) Version/17.0 Safari/605.1.15'), false);
+  assert.equal(isInAppBrowser(undefined), false);
+});
+
+test('calendar result text counts saved and left-out classes', () => {
+  assert.equal(
+    formatCalendarDownloadStatus({ exportedCount: 40, unresolvedCount: 0, outsideRangeCount: 0 }),
+    'Calendar file saved with 40 weekly classes.',
+  );
+  assert.equal(
+    formatCalendarDownloadStatus({ exportedCount: 1, unresolvedCount: 1, outsideRangeCount: 2 }),
+    'Calendar file saved with 1 weekly class. 1 class has no time, so it was left out. Add its time to include it. 2 classes fall outside your dates and were left out.',
+  );
 });

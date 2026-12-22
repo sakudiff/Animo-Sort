@@ -1,0 +1,580 @@
+/*
+Timetable: a calendar week view of the loaded EAF.
+No text in a class block is ever cut short or left out for lack of room. Every
+block shows its code and section, its title when full course names are on, its
+professor when one is set, its room and delivery, and its time, all wrapped.
+app.js measures the blocks with their text wrapped at their current width and
+sets one --hour-height for the whole grid so the tallest of them fits; the
+page scrolls when the grid is taller than the screen. It also widens a day
+column when a lane is too narrow for a course code part (codes break only
+between letters and digits) or when overlapping classes would get less than
+64px each, and the grid then scrolls sideways. Day and 3 days views scroll
+sideways between days, with the hour column pinned. app.js also sets --hours,
+the overlap lanes (--lane, --lanes) and each block's code width (--code-all,
+--code-seg), which sizes the code to its block. Class colours come from
+--card-swatch, and the class style setting (data-class-style on <html>) picks
+how a block is painted. The grid follows the image theme chosen for the PNG
+(data-preview-theme), so its colours are declared per preview theme here.
+*/
+
+:root {
+  --tt-now: oklch(60% 0.21 28);
+  --tt-white: #fff;
+  --tt-black: #000;
+  --tt-scrim: rgb(0 0 0 / 0.24);
+  --tt-gutter: 52px;
+  --tt-head: 48px;
+  --tt-bottom-space: 16px;
+}
+
+.schedule-scroll[data-preview-theme="light"] {
+  color-scheme: light;
+  --tt-surface: oklch(99.4% 0.002 160);
+  --tt-line: rgb(20 30 25 / 0.1);
+  --tt-grid: rgb(20 30 25 / 0.08);
+  --tt-text-1: oklch(17% 0.008 160);
+  --tt-text-2: oklch(38% 0.012 160);
+  --tt-text-3: oklch(48% 0.012 160);
+  --tt-accent: #087830;
+  --tt-accent-on: oklch(99.4% 0.002 160);
+  --tt-today: rgb(8 120 48 / 0.045);
+  --tt-label-edge: rgb(20 30 25 / 0.12);
+}
+
+.schedule-scroll[data-preview-theme="dark"] {
+  color-scheme: dark;
+  --tt-surface: oklch(20% 0.008 160);
+  --tt-line: rgb(255 255 255 / 0.12);
+  --tt-grid: rgb(255 255 255 / 0.08);
+  --tt-text-1: oklch(96% 0.004 160);
+  --tt-text-2: oklch(83% 0.008 160);
+  --tt-text-3: oklch(70% 0.01 160);
+  --tt-accent: #34d067;
+  --tt-accent-on: oklch(12.5% 0.006 160);
+  --tt-today: rgb(52 208 103 / 0.06);
+  --tt-label-edge: rgb(255 255 255 / 0.14);
+}
+
+/* View switch and class style: one segmented control style */
+
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--bg-alt);
+}
+
+.segmented button {
+  min-height: var(--tap);
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.segmented button:hover {
+  color: var(--text-1);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text-1);
+  font-weight: 650;
+  box-shadow: var(--shadow-sm);
+}
+
+.segmented-label {
+  padding: 0 6px 0 10px;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.view-switch {
+  display: flex;
+  width: max-content;
+  margin-left: auto;
+}
+
+.class-style-switch {
+  flex-wrap: wrap;
+}
+
+.class-style-switch button {
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+/* Scroll container and grid */
+
+.schedule-scroll {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-left: var(--tt-gutter);
+  border: 1px solid var(--tt-line);
+  border-radius: var(--radius);
+  background: var(--tt-surface);
+  color: var(--tt-text-1);
+}
+
+.schedule-scroll[data-view="day"],
+.schedule-scroll[data-view="3day"] {
+  scroll-snap-type: x mandatory;
+}
+
+.timetable {
+  --col: calc((100% - var(--tt-gutter)) / 6);
+  --hour-height: 64px;
+  --day-body-height: calc(var(--hours, 10) * var(--hour-height));
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tt-gutter) repeat(6, var(--col));
+  width: 100%;
+}
+
+.schedule-scroll[data-view="3day"] .timetable {
+  --col: calc((100% - var(--tt-gutter)) / 3);
+}
+
+.schedule-scroll[data-view="day"] .timetable {
+  --col: calc(100% - var(--tt-gutter));
+}
+
+.grid-corner,
+.time-gutter,
+.day-column {
+  grid-row: 1;
+}
+
+.grid-corner {
+  position: sticky;
+  left: 0;
+  z-index: 7;
+  grid-column: 1;
+  align-self: start;
+  height: var(--tt-head);
+  border-bottom: 1px solid var(--tt-line);
+  background: var(--tt-surface);
+  transform: translateY(var(--head-shift, 0px));
+}
+
+.time-gutter {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  grid-column: 1;
+  height: var(--day-body-height);
+  margin-top: var(--tt-head);
+  background: var(--tt-surface);
+}
+
+.guide-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.guide-label {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  transform: translateY(-50%);
+  color: var(--tt-text-3);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.day-column {
+  position: relative;
+  container: col / inline-size;
+  border-left: 1px solid var(--tt-line);
+  scroll-snap-align: start;
+}
+
+/* app.js sets --head-shift so the day names stay under the navigation while
+   the page scrolls past a grid taller than the screen. */
+.day-header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: var(--tt-head);
+  border-bottom: 1px solid var(--tt-line);
+  background: var(--tt-surface);
+  transform: translateY(var(--head-shift, 0px));
+}
+
+.timetable[data-head-stuck] .grid-corner,
+.timetable[data-head-stuck] .day-header {
+  box-shadow: 0 1px 0 var(--tt-line);
+}
+
+.day-name {
+  padding: 1px 10px;
+  border-radius: var(--radius-full);
+  color: var(--tt-text-1);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+@container col (max-width: 64px) {
+  .day-name {
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+}
+
+.day-column.is-today .day-name {
+  background: var(--tt-accent);
+  color: var(--tt-accent-on);
+}
+
+.day-column.is-today .day-body {
+  background: var(--tt-today);
+}
+
+.day-body {
+  position: relative;
+  height: var(--day-body-height);
+}
+
+.day-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--tt-grid);
+  pointer-events: none;
+}
+
+/* Drawn under the class blocks (z-index 0 against their 1) and half
+   transparent, so block text stays readable where the line passes behind a
+   translucent block. The dot keeps the full colour. */
+.now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 2px;
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--tt-now) 50%, transparent);
+  pointer-events: none;
+}
+
+.now-line::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tt-now);
+}
+
+/* Class blocks. Each style sets the pane, frame and text colours. */
+
+.meeting-block {
+  --gap-x: 3px;
+  --code-max: 13px;
+  --pane: color-mix(in srgb, var(--card-swatch) 20%, transparent);
+  --pane-hover: color-mix(in srgb, var(--card-swatch) 28%, transparent);
+  --pane-solid: color-mix(in srgb, var(--card-swatch) 20%, var(--tt-surface));
+  --rim-mix: color-mix(in oklab, var(--card-swatch) 62%, var(--tt-white));
+  --rim: color-mix(in srgb, var(--rim-mix) 80%, transparent);
+  --ink: color-mix(in oklab, var(--card-swatch) 58%, var(--tt-black));
+  --ink-2: var(--ink);
+  position: absolute;
+  left: calc(var(--lane, 0) * 100% / var(--lanes, 1) + var(--gap-x));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: calc(100% / var(--lanes, 1) - 2 * var(--gap-x));
+  /* Whole pixels, so a line of text that fits is never a fraction too wide. */
+  width: round(down, calc(100% / var(--lanes, 1) - 2 * var(--gap-x)), 1px);
+  min-width: 0;
+  padding: 6px 8px;
+  container: block / inline-size;
+  isolation: isolate;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.schedule-scroll[data-preview-theme="dark"] .meeting-block {
+  --pane: color-mix(in srgb, var(--card-swatch) 30%, transparent);
+  --pane-hover: color-mix(in srgb, var(--card-swatch) 38%, transparent);
+  --pane-solid: color-mix(in srgb, var(--card-swatch) 30%, var(--tt-surface));
+  --rim-mix: color-mix(in oklab, var(--card-swatch) 70%, var(--tt-white));
+  --rim: color-mix(in srgb, var(--rim-mix) 55%, transparent);
+  --ink: color-mix(in oklab, var(--card-swatch) 45%, var(--tt-white));
+}
+
+:root[data-class-style="bold"] .meeting-block {
+  --pane-solid: color-mix(in oklab, var(--card-swatch) 62%, var(--tt-black));
+  --pane: color-mix(in srgb, var(--pane-solid) 80%, transparent);
+  --pane-hover: var(--pane-solid);
+  --rim: rgb(255 255 255 / 0.3);
+  --ink: var(--tt-white);
+  --ink-2: rgb(255 255 255 / 0.92);
+}
+
+:root[data-class-style="bold"]
+  .schedule-scroll[data-preview-theme="dark"]
+  .meeting-block {
+  --pane-solid: color-mix(in oklab, var(--card-swatch) 80%, var(--tt-black));
+  --rim: rgb(255 255 255 / 0.24);
+}
+
+@supports (color: oklch(from red l c h)) {
+  :root[data-class-style="bold"] .meeting-block {
+    --pane-solid: oklch(from var(--card-swatch) 0.38 min(calc(c * 1.5), 0.17) h);
+  }
+
+  :root[data-class-style="bold"]
+    .schedule-scroll[data-preview-theme="dark"]
+    .meeting-block {
+    --pane-solid: oklch(from var(--card-swatch) 0.56 min(calc(c * 1.8), 0.17) h);
+  }
+}
+
+:root[data-class-style="soft"] .meeting-block {
+  --pane: color-mix(in srgb, var(--card-swatch) 24%, transparent);
+  --pane-hover: color-mix(in srgb, var(--card-swatch) 32%, transparent);
+  --pane-solid: color-mix(in srgb, var(--card-swatch) 24%, var(--tt-surface));
+  --rim: color-mix(in srgb, var(--card-swatch) 58%, var(--tt-white));
+  --ink: var(--tt-text-1);
+  --ink-2: var(--tt-text-2);
+}
+
+:root[data-class-style="soft"]
+  .schedule-scroll[data-preview-theme="dark"]
+  .meeting-block {
+  --pane: color-mix(in srgb, var(--card-swatch) 36%, transparent);
+  --pane-hover: color-mix(in srgb, var(--card-swatch) 44%, transparent);
+  --pane-solid: color-mix(in srgb, var(--card-swatch) 36%, var(--tt-surface));
+  --rim: color-mix(in srgb, var(--card-swatch) 62%, var(--tt-white));
+}
+
+.meeting-block::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--pane);
+  box-shadow: inset 0 0 0 1.5px var(--rim);
+}
+
+.meeting-block:hover::before {
+  background: var(--pane-hover);
+}
+
+.meeting-block:focus-visible {
+  z-index: 6;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .meeting-block::before,
+  .meeting-block:hover::before {
+    background: var(--pane-solid);
+  }
+}
+
+@media (forced-colors: active) {
+  .meeting-block::before {
+    border: 1px solid CanvasText;
+  }
+}
+
+@container col (max-width: 150px) {
+  .meeting-block {
+    --code-max: 12px;
+  }
+}
+
+@container col (max-width: 90px) {
+  .meeting-block {
+    --code-max: 10px;
+    --gap-x: 1.5px;
+    gap: 0;
+    padding: 4px 3px;
+    border-radius: 7px;
+  }
+}
+
+/* Block text. Everything wraps and nothing is clipped. Long words in a
+   title, name or room break inside the word only when nothing else fits. */
+
+.meeting-primary {
+  min-width: 0;
+}
+
+.meeting-code-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 5px;
+}
+
+/* The code fills its line up to --code-max and breaks only at the <wbr>
+   between its letters and digits. */
+.meeting-code {
+  color: var(--ink);
+  font-size: clamp(var(--code-min, 9px), 100cqi / var(--code-all, 4.8), var(--code-max));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.meeting-section {
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.meeting-title,
+.meeting-professor,
+.meeting-location,
+.meeting-time {
+  display: block;
+  flex-shrink: 0;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* app.js widens columns so words fit. Where they still cannot, a word is
+   hyphenated, and split anywhere only when one syllable is too wide. */
+.meeting-title,
+.meeting-professor,
+.meeting-location {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.meeting-title {
+  margin: 1px 0;
+  color: var(--ink);
+  font-size: clamp(9px, 18cqi, 11.5px);
+}
+
+.meeting-professor,
+.meeting-location,
+.meeting-time {
+  color: var(--ink-2);
+  font-size: clamp(8.5px, 16cqi, 11.5px);
+  font-variant-numeric: tabular-nums;
+}
+
+.timetable.course-titles-hidden .meeting-title {
+  display: none;
+}
+
+/* app.js reads each block's full height with this on. */
+.timetable[data-measure] .meeting-block {
+  height: auto !important;
+}
+
+.meeting-block.is-overlap {
+  padding: 5px 4px;
+}
+
+@container col (max-width: 150px) {
+  .meeting-block.is-overlap {
+    padding: 4px 2px;
+  }
+}
+
+/* Wide screens: week columns keep a readable width */
+@media (min-width: 900px) {
+  .schedule-scroll[data-view="week"] .timetable {
+    --col: max(120px, calc((100% - var(--tt-gutter)) / 6));
+  }
+}
+
+/* Phones: edge-to-edge grid, slimmer hour column in week view */
+@media (max-width: 899px) {
+  :root {
+    --tt-gutter: 44px;
+  }
+
+  .schedule-panel {
+    padding-inline: 0;
+  }
+
+  .schedule-panel .panel-card {
+    padding-inline: 0;
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .schedule-panel .panel-card > :not(.schedule-scroll) {
+    margin-inline: 16px;
+  }
+
+  .schedule-scroll {
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .view-switch {
+    flex: 1 1 auto;
+  }
+
+  .view-switch button {
+    flex: 1;
+    min-height: var(--tap);
+  }
+
+  .schedule-scroll[data-view="week"] {
+    --tt-gutter: 26px;
+    --tt-head: 44px;
+  }
+
+  .schedule-scroll[data-view="week"] .guide-label {
+    right: 5px;
+    font-size: 10px;
+  }
+
+  .schedule-scroll[data-view="week"] .guide-period {
+    display: none;
+  }
+
+  .schedule-scroll[data-view="week"] .now-line::before {
+    top: -3px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

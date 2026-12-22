@@ -269,7 +269,7 @@ export function validateNoOverlaps(meetings) {
   }
 }
 
-export function sanitizeSchedule(session, rows) {
+export function sanitizeSchedule(session, rows, termDates = null) {
   const meetings = [];
   for (const row of rows) {
     for (const meeting of row.meetings) {
@@ -310,7 +310,10 @@ export function sanitizeSchedule(session, rows) {
       meetings.push(meeting);
     }
   }
-  return { session, meetings };
+  const schedule = { session, meetings };
+  const dates = checkTermDates(termDates);
+  if (dates) schedule.termDates = dates;
+  return schedule;
 }
 
 export function groupItemsIntoLines(items, tolerance = 2.5) {
@@ -480,7 +483,81 @@ export function validateArchershubEaf(pages) {
   if (!sessionMatch) {
     throw new EafParseError('SESSION_NOT_FOUND', 'The Archershub EAF was recognized, but the academic session could not be found.');
   }
-  return { session: sessionMatch[1] };
+  return { session: sessionMatch[1], termDates: parseTermDates(fullText) };
+}
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const MONTH_NAME = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?'
+  + '|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?';
+const DATE_TEXT = [
+  `${MONTH_NAME}\\s+\\d{1,2},?\\s+\\d{4}`,
+  `\\d{1,2}\\s+${MONTH_NAME},?\\s+\\d{4}`,
+  '\\d{4}-\\d{1,2}-\\d{1,2}',
+  '\\d{1,2}/\\d{1,2}/\\d{4}',
+].join('|');
+const LABEL_GAP = '\\s*(?:date)?\\s*[:\\-\u2013]?\\s*';
+const START_LABEL = `(?:${[
+  'term\\s+starts?',
+  'start\\s+of\\s+(?:the\\s+)?(?:term|classes)',
+  'classes\\s+start',
+  'term\\s+begins',
+  'first\\s+day\\s+of\\s+classes',
+].join('|')})`;
+const END_LABEL = `(?:${[
+  'term\\s+ends?',
+  'end\\s+of\\s+(?:the\\s+)?(?:term|classes)',
+  'classes\\s+end',
+  'last\\s+day\\s+of\\s+classes',
+].join('|')})`;
+const RANGE_SEPARATOR = '\\s*(?:-|\u2013|\u2014|to|until)\\s*';
+
+function isoDate(year, month, day) {
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+// Slash dates are read month first, the order used in the Philippines.
+function readDate(text) {
+  const value = text.trim().toLowerCase().replace(/\./g, '').replace(/,/g, ' ').replace(/\s+/g, ' ');
+  let match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value);
+  if (match) return isoDate(Number(match[1]), Number(match[2]), Number(match[3]));
+  match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
+  if (match) return isoDate(Number(match[3]), Number(match[1]), Number(match[2]));
+  match = /^([a-z]+) (\d{1,2}) (\d{4})$/.exec(value);
+  if (match) return isoDate(Number(match[3]), MONTHS.indexOf(match[1].slice(0, 3)) + 1, Number(match[2]));
+  match = /^(\d{1,2}) ([a-z]+) (\d{4})$/.exec(value);
+  if (match) return isoDate(Number(match[3]), MONTHS.indexOf(match[2].slice(0, 3)) + 1, Number(match[1]));
+  return null;
+}
+
+function checkTermDates(termDates) {
+  const startDate = termDates?.startDate;
+  const endDate = termDates?.endDate;
+  if (typeof startDate !== 'string' || typeof endDate !== 'string') return null;
+  if (readDate(startDate) !== startDate || readDate(endDate) !== endDate) return null;
+  if (startDate >= endDate) return null;
+  return { startDate, endDate };
+}
+
+// Archershub EAFs seen so far state only the academic session, so the dates
+// are read only when the form labels them or prints a range after the session.
+export function parseTermDates(text) {
+  const fullText = String(text || '').replace(/\s+/g, ' ');
+  const startMatch = new RegExp(`${START_LABEL}${LABEL_GAP}(${DATE_TEXT})`, 'i').exec(fullText);
+  const endMatch = new RegExp(`${END_LABEL}${LABEL_GAP}(${DATE_TEXT})`, 'i').exec(fullText);
+  if (startMatch && endMatch) {
+    return checkTermDates({ startDate: readDate(startMatch[1]), endDate: readDate(endMatch[1]) });
+  }
+  const session = 'ACADEMIC\\s+SESSION\\s*:?\\s*AY\\s+\\d{4}-\\d{4}\\s+Term\\s+\\d+';
+  const rangeMatch = new RegExp(
+    `${session}\\s*[(\\[,]?\\s*(${DATE_TEXT})${RANGE_SEPARATOR}(${DATE_TEXT})`,
+    'i',
+  ).exec(fullText);
+  if (rangeMatch) {
+    return checkTermDates({ startDate: readDate(rangeMatch[1]), endDate: readDate(rangeMatch[2]) });
+  }
+  return null;
 }
 
 function reportImportProgress(onProgress, phase, percent, message) {
@@ -540,11 +617,11 @@ export async function parseEafFile(file, onProgress = () => {}) {
   reportImportProgress(onProgress, 'reading', 5, 'Preparing the EAF locally…');
   const pages = await extractPdfTextItems(file, onProgress);
   reportImportProgress(onProgress, 'validating', 65, 'Checking the Archershub EAF…');
-  const { session } = validateArchershubEaf(pages);
+  const { session, termDates } = validateArchershubEaf(pages);
   reportImportProgress(onProgress, 'parsing', 75, 'Reading class rows…');
   const rows = parseScheduleRows(pages, session);
   reportImportProgress(onProgress, 'checking', 88, 'Checking meeting times…');
   validateNoOverlaps(rows.flatMap((row) => row.meetings));
   reportImportProgress(onProgress, 'building', 95, 'Preparing the timetable…');
-  return sanitizeSchedule(session, rows);
+  return sanitizeSchedule(session, rows, termDates);
 }
