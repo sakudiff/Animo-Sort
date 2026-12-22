@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>How to use AnimoSort</title>
-  <meta name="description" content="Learn how to import a De La Salle University Archershub EAF, customize classes, export Google Calendar links, and read supported De La Salle University building codes in AnimoSort.">
+  <meta name="description" content="How to open a De La Salle University Archershub EAF in AnimoSort, edit classes, save the timetable image, add classes to Google or Apple Calendar, and read building codes.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#edf2ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#050706" media="(prefers-color-scheme: dark)">
   <script>
+    document.documentElement.classList.add('js');
     (function() {
       try {
         const theme = localStorage.getItem('animosort_theme');
@@ -16,7 +17,7 @@
       } catch (error) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=0.4.8">
+  <link rel="stylesheet" href="styles.css?v=0.5.0">
 </head>
 <body>
   <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
@@ -50,26 +51,25 @@
 
   <main class="guide-shell" id="top">
     <section class="guide-hero" aria-labelledby="guide-title">
-      <p class="import-kicker">Pick a task</p>
       <h1 id="guide-title">What do you want to do?</h1>
-      <p>Pick a task. The short path comes first; open the details only when you need them.</p>
+      <p>Pick a task. The short steps come first. Open the details only when you need them.</p>
 
       <nav class="guide-task-picker" aria-label="Choose a help topic">
         <a class="guide-task-choice is-active" href="#make-timetable" data-guide-target="make-timetable" aria-current="true">
           <span class="guide-task-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v5h5M9.5 12h6M9.5 16h6"></path></svg>
           </span>
-          <span class="guide-task-copy"><strong>Make my timetable</strong><span>Official EAF to a readable week</span></span>
+          <span class="guide-task-copy"><strong>Make my timetable</strong><span>From your EAF to a readable week</span></span>
           <span class="guide-task-time">About 1 min</span>
-          <span class="guide-task-arrow" aria-hidden="true">›</span>
+          <svg class="guide-task-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </a>
         <a class="guide-task-choice" href="#customization-profiles" data-guide-target="customization-profiles">
           <span class="guide-task-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M7 14v6"></path></svg>
           </span>
-          <span class="guide-task-copy"><strong>Customize and save</strong><span>Colors, details, profiles, and PNG</span></span>
+          <span class="guide-task-copy"><strong>Edit and save</strong><span>Class details, colors, profiles and the image</span></span>
           <span class="guide-task-time">About 2 min</span>
-          <span class="guide-task-arrow" aria-hidden="true">›</span>
+          <svg class="guide-task-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </a>
         <a class="guide-task-choice" href="#google-calendar" data-guide-target="google-calendar">
           <span class="guide-task-icon" aria-hidden="true">
@@ -77,7 +77,7 @@
           </span>
           <span class="guide-task-copy"><strong>Add to a calendar</strong><span>Use the .ics file with Google or Apple Calendar</span></span>
           <span class="guide-task-time">About 2 min</span>
-          <span class="guide-task-arrow" aria-hidden="true">›</span>
+          <svg class="guide-task-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </a>
         <a class="guide-task-choice" href="#building-codes" data-guide-target="building-codes">
           <span class="guide-task-icon" aria-hidden="true">
@@ -85,7 +85,7 @@
           </span>
           <span class="guide-task-copy"><strong>Read room codes</strong><span>Find the building behind a room label</span></span>
           <span class="guide-task-time">About 1 min</span>
-          <span class="guide-task-arrow" aria-hidden="true">›</span>
+          <svg class="guide-task-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </a>
       </nav>
     </section>
@@ -93,153 +93,158 @@
     <section class="guide-topic-list" aria-label="Task guides">
       <details class="guide-topic" id="make-timetable" open>
         <summary>
-          <span class="guide-topic-heading"><span class="guide-topic-label">Quick start</span><strong>Turn your EAF into a timetable</strong></span>
+          <span class="guide-topic-heading"><strong>Turn your EAF into a timetable</strong></span>
           <span class="guide-topic-duration">About 1 minute</span>
           <span class="guide-disclosure" aria-hidden="true"></span>
         </summary>
         <div class="guide-topic-body">
-          <p class="guide-topic-intro"><strong>Start with the official EAF.</strong> An Enrollment Assessment Form (EAF) is your official proof of enrollment from De La Salle University generated by Archershub. AnimoSort reads the PDF in your browser and builds a weekly view from the schedule rows it can understand.</p>
-          <ol class="guide-path" aria-label="EAF import steps">
-            <li><span class="guide-step-number">1</span><strong>Get your EAF</strong><span>Download the official De La Salle University Archershub EAF PDF.</span></li>
-            <li><span class="guide-step-number">2</span><strong>Import the PDF</strong><span>Choose Browse files or drag the file into the import area.</span></li>
-            <li><span class="guide-step-number">3</span><strong>Choose what is next</strong><span>Review the week, edit a class, download a PNG, or export a calendar.</span></li>
+          <p class="guide-topic-intro">An Enrollment Assessment Form (EAF) is the official proof of enrollment that De La Salle University's Archershub generates. AnimoSort reads the PDF in your browser and builds a week from the schedule rows it understands.</p>
+          <ol class="guide-path" aria-label="Steps to make a timetable">
+            <li><span class="guide-step-number" aria-hidden="true">1</span><strong>Get your EAF</strong><span>Download the official EAF PDF from Archershub.</span></li>
+            <li><span class="guide-step-number" aria-hidden="true">2</span><strong>Open it in AnimoSort</strong><span>Choose <strong>Choose EAF PDF</strong>, or drag the file onto the page on a computer.</span></li>
+            <li><span class="guide-step-number" aria-hidden="true">3</span><strong>Read your week</strong><span>Switch between <strong>Day</strong>, <strong>3 days</strong> and <strong>Week</strong>. Turn <strong>Show full course names</strong> off for a shorter grid.</span></li>
           </ol>
           <figure class="guide-figure">
-            <a class="guide-figure-link" href="assets/images/animosort-schedule-export.png" target="_blank" rel="noopener noreferrer" aria-label="Open the generated timetable screenshot at full size">
-              <img src="assets/images/animosort-schedule-export.png" alt="High-resolution AnimoSort timetable showing Monday through Saturday course cards for AY 2025-2026 Term 3" loading="lazy" decoding="async">
+            <a class="guide-figure-link" href="assets/images/animosort-schedule-export.png" target="_blank" rel="noopener noreferrer" aria-label="Open the saved timetable image at full size">
+              <img width="2800" height="1482" src="assets/images/animosort-schedule-export.png" alt="AnimoSort timetable image showing Monday through Saturday class blocks for a sample term" loading="lazy" decoding="async">
             </a>
-            <figcaption><strong>Generated timetable.</strong><span>The timetable is the effective schedule after EAF parsing and any saved profile details are applied. Select the image to open the original-size PNG.</span></figcaption>
+            <figcaption><strong>A saved timetable image.</strong> <strong>Save image</strong> downloads the week as a PNG like this one. Select the picture to open it at full size.</figcaption>
           </figure>
-          <aside class="guide-callout guide-callout-primary"><strong>Your schedule stays in this browser</strong><span>The EAF is parsed locally and is not uploaded. Importing another EAF replaces the displayed schedule; saved customization profiles remain available.</span></aside>
+          <aside class="guide-callout guide-callout-primary"><strong>Your EAF stays on your device</strong><span>Your EAF is processed in the browser and never uploaded or shared. Only the timetable read from it is kept in this browser, until you clear it. Next time, <strong>Open my last timetable</strong> on the first screen brings it back without the PDF.</span></aside>
           <div class="guide-topic-footer">
-            <p>If an import fails, open More help below for the file requirements.</p>
-            <a class="button btn-primary" href="index.html#import-panel">Open timetable</a>
+            <p>If the file does not open, see <strong>Why did my EAF not open?</strong> below.</p>
+            <a class="button btn-primary" href="index.html">Open the timetable</a>
           </div>
         </div>
       </details>
 
-      <details class="guide-topic" id="customization-profiles">
+      <details class="guide-topic" id="customization-profiles" open>
         <summary>
-          <span class="guide-topic-heading"><span class="guide-topic-label">Customize</span><strong>Make the timetable yours</strong></span>
+          <span class="guide-topic-heading"><strong>Edit classes, colors and profiles</strong></span>
           <span class="guide-topic-duration">About 2 minutes</span>
           <span class="guide-disclosure" aria-hidden="true"></span>
         </summary>
         <div class="guide-topic-body">
-          <p class="guide-topic-intro"><strong>Profiles save presentation and class-detail choices.</strong> They do not contain your EAF or timetable rows, so you can carry the setup between devices without exporting the schedule itself.</p>
-          <ol class="guide-path" aria-label="Customization steps">
-            <li><span class="guide-step-number">1</span><strong>Choose a profile</strong><span>Select one or choose New to create a named setup.</span></li>
-            <li><span class="guide-step-number">2</span><strong>Select a class</strong><span>Choose a timetable card or its color dot to open the editor.</span></li>
-            <li><span class="guide-step-number">3</span><strong>Save your changes</strong><span>Set the identity, title, time, room or platform, delivery mode, color, or professor, then choose Done. Use <strong>This meeting</strong> for one-off changes or <strong>Paired meetings</strong> to share only the fields you change.</span></li>
+          <p class="guide-topic-intro">Tap or click a class on the timetable to open <strong>Edit class</strong>. Your changes are saved in a profile in this browser. A profile holds colors and class details, not your EAF or the timetable itself.</p>
+          <ol class="guide-path" aria-label="Steps to edit a class">
+            <li><span class="guide-step-number" aria-hidden="true">1</span><strong>Open the class</strong><span>Tap or click its block on the timetable, or its name under <strong>Colors</strong>.</span></li>
+            <li><span class="guide-step-number" aria-hidden="true">2</span><strong>Choose where it applies</strong><span><strong>This meeting</strong> changes one meeting. <strong>Paired meetings</strong> changes every meeting of that course and section, but only the fields you edit.</span></li>
+            <li><span class="guide-step-number" aria-hidden="true">3</span><strong>Edit and choose Done</strong><span>Change the course code, section, title, day, time, room or link, or delivery. <strong>More details</strong> holds the professor, the course color and the reset button.</span></li>
           </ol>
           <div class="guide-figure-grid">
             <figure class="guide-figure">
-              <a class="guide-figure-link" href="assets/images/animosort-customization-editor.png" target="_blank" rel="noopener noreferrer" aria-label="Open the class details editor screenshot at full size">
-                <img src="assets/images/animosort-customization-editor.png" alt="AnimoSort class details editor showing identity, Monday schedule, and room fields" loading="lazy" decoding="async">
+              <a class="guide-figure-link" href="assets/images/animosort-customization-editor.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Edit class screenshot at full size">
+                <img width="1040" height="1768" src="assets/images/animosort-customization-editor.png" alt="Edit class sheet with Apply changes to, Delivery, Identity and Schedule fields for a sample class" loading="lazy" decoding="async">
               </a>
-              <figcaption><strong>Class details editor.</strong><span>Identity, schedule, and location fields are edited as one draft. Select the image to inspect the full-size form.</span></figcaption>
+              <figcaption><strong>Edit class.</strong> Each change is a draft until you choose <strong>Done</strong>. <strong>Cancel</strong> or Escape leaves the class as it was.</figcaption>
             </figure>
             <figure class="guide-figure">
-              <a class="guide-figure-link" href="assets/images/animosort-customization-color-picker.png" target="_blank" rel="noopener noreferrer" aria-label="Open the course color picker screenshot at full size">
-                <img src="assets/images/animosort-customization-color-picker.png" alt="AnimoSort color customization editor with a native color picker open and a hexadecimal color value" loading="lazy" decoding="async">
+              <a class="guide-figure-link" href="assets/images/animosort-customization-color-picker.png" target="_blank" rel="noopener noreferrer" aria-label="Open the More details screenshot at full size">
+                <img width="1040" height="1768" src="assets/images/animosort-customization-color-picker.png" alt="More details in Edit class with the professor field, course color choices and a hex color field" loading="lazy" decoding="async">
               </a>
-              <figcaption><strong>Course color picker.</strong><span>Choose a preset or enter an opaque three or six digit hexadecimal value. The native picker appearance varies by operating system.</span></figcaption>
+              <figcaption><strong>More details.</strong> Pick a preset color or type a hex value such as #3B82F6. The color applies to every meeting of the course.</figcaption>
             </figure>
           </div>
-          <aside class="guide-callout guide-callout-primary"><strong>Async classes need a complete time</strong><span>If an EAF row says Async but has no time or room, it appears under Manual class details. Open Edit details and provide a day, start time, end time, and any missing identity or room values. Enter times with AM or PM, such as 7:30 AM. Choose F2F or Online when adding a time; Automatic keeps the async row without a fixed slot. The class joins the timetable only after the time slot is complete.</span></aside>
-          <p class="guide-topic-intro">Classes in the same EAF course and section form a pair when AnimoSort can match their shared identity. Normal EAF differences, such as a Monday meeting paired with a Thursday meeting, stay separate automatically. If a class already has its own changes, the review names the conflicting fields: <strong>Use pair settings</strong> follows the shared pair, <strong>Use this meeting for both</strong> shares the listed differences, and <strong>Cancel</strong> keeps your draft. Online meetings use <strong>Platform or link</strong>; leave it blank to show Online, or paste a complete HTTP(S) URL when you want to carry a meeting link into the calendar export. F2F meetings use a physical room. <strong>Automatic</strong> restores editable class details from the imported EAF for the selected scope. Course colors stay unchanged.</p>
           <div class="guide-compact-grid">
-            <article><span class="guide-mini-label">Move it</span><h3>Use the profile elsewhere</h3><p>Choose <strong>Download JSON</strong>. On another browser or device, choose <strong>Import JSON</strong>. The imported copy becomes active without changing your other profiles. A profile JSON can include a meeting URL you entered, so share it only as deliberately as you would share that link.</p></article>
-            <article><span class="guide-mini-label">Export it</span><h3>Match your PNG</h3><p>Choose <strong>Match site</strong>, <strong>Light</strong>, or <strong>Dark</strong>. The preview changes first, so the downloaded PNG looks as expected. A PNG is a static image and cannot carry a clickable Zoom link.</p></article>
+            <article><h3>Classes without a time</h3><p>A class the EAF lists as Async, with no day or time, appears under <strong>Classes without a time</strong> below the grid. Choose <strong>Edit details</strong>, pick <strong>F2F</strong> or <strong>Online</strong>, and enter the day, start and end time, such as 7:30 AM. It joins the timetable once the time is complete.</p></article>
+            <article><h3>Colors and class style</h3><p>Under <strong>Colors</strong>, choose a course to change its color, or <strong>Shuffle colors</strong> to give every course a new one (Undo puts them back). <strong>Class style</strong> sets how blocks look: <strong>Frosted</strong>, <strong>Bold</strong> or <strong>Soft</strong>.</p></article>
+            <article><h3>Online classes and links</h3><p>For an Online class the room field becomes <strong>Platform or link</strong>. Leave it blank to show Online, type a name such as Zoom, or paste a full https:// link to carry it into the calendar file.</p></article>
+            <article><h3>Save the image</h3><p><strong>Save image</strong> downloads a PNG of the week. <strong>Image colors</strong> picks <strong>Same as page</strong>, <strong>Light</strong> or <strong>Dark</strong>, and the timetable on screen changes first so you see what you get. An image cannot hold a clickable link.</p></article>
           </div>
           <figure class="guide-figure">
-            <a class="guide-figure-link" href="assets/images/animosort-profile-controls.png" target="_blank" rel="noopener noreferrer" aria-label="Open the profile controls screenshot at full size">
-              <img src="assets/images/animosort-profile-controls.png" alt="AnimoSort profile controls with Download JSON, Import JSON, reset actions, and course color choices" loading="lazy" decoding="async">
+            <a class="guide-figure-link" href="assets/images/animosort-profile-controls.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Profiles and backup screenshot at full size">
+              <img width="1040" height="1080" src="assets/images/animosort-profile-controls.png" alt="Profiles and backup sheet with the profile picker, Back up to file, Restore from file, New profile, Rename, Delete profile and Reset" loading="lazy" decoding="async">
             </a>
-            <figcaption><strong>Profile and course controls.</strong><span>Profiles, JSON portability, reset actions, and course-wide colors are managed from the configuration panel. Select the image to open the original-size screenshot.</span></figcaption>
+            <figcaption><strong>Profiles and backup.</strong> Open it from the <strong>•••</strong> menu on the timetable.</figcaption>
           </figure>
+          <div class="guide-compact-grid">
+            <article><h3>Keep a backup or move devices</h3><p>In the <strong>•••</strong> menu, choose <strong>Profiles and backup</strong>, then <strong>Back up to file</strong>. On another browser or device, choose <strong>Restore from file</strong>, or <strong>Import it</strong> on the first screen before you open an EAF. A backup can include a meeting link you typed, so share it with the same care as the link.</p></article>
+            <article><h3>Undo a mistake</h3><p><strong>Clear timetable</strong> in the <strong>•••</strong> menu, and <strong>Reset colors</strong> and <strong>Reset section details</strong> in Profiles and backup, each show a message with <strong>Undo</strong> for a few seconds. <strong>Reset everything</strong> has no Undo, so it asks first. Inside Edit class, <strong>Reset this class</strong> or <strong>Reset this pair</strong> brings back the EAF details for that class.</p></article>
+          </div>
           <div class="guide-topic-footer">
-            <p>You can import a profile before loading an EAF. Matching courses and sections pick up the saved details later. Appearance and reset tools are under More details.</p>
-            <a class="button btn-primary" href="index.html#configuration-panel">Open customization</a>
+            <p>On the timetable, the <strong>•••</strong> menu holds <strong>Profiles and backup</strong>, <strong>Use another EAF</strong> and <strong>Clear timetable</strong>.</p>
+            <a class="button btn-primary" href="index.html">Open the timetable</a>
           </div>
         </div>
       </details>
 
-      <details class="guide-topic" id="google-calendar">
+      <details class="guide-topic" id="google-calendar" open>
         <summary>
-          <span class="guide-topic-heading"><span class="guide-topic-label">Calendar handoff</span><strong>Put your classes in Google or Apple Calendar</strong></span>
+          <span class="guide-topic-heading"><strong>Put your classes in Google or Apple Calendar</strong></span>
           <span class="guide-topic-duration">About 2 minutes</span>
           <span class="guide-disclosure" aria-hidden="true"></span>
         </summary>
         <div class="guide-topic-body">
-          <p class="guide-topic-intro"><strong>An .ics file</strong> is a calendar file. AnimoSort creates weekly events from the current effective class details. An independently edited class uses its edited day, time, room or platform, and title, then repeats weekly through the selected term dates. An async class stays out until it has a complete manual time.</p>
-          <ol class="guide-path" aria-label="Calendar export steps">
-            <li><span class="guide-step-number">1</span><strong>Enter the term dates</strong><span>Use the real first and last day of the term. Both dates are included.</span></li>
-            <li><span class="guide-step-number">2</span><strong>Download the .ics file</strong><span>Choose Export to Google Calendar (.ics), read the notice, then download.</span></li>
-            <li><span class="guide-step-number">3</span><strong>Choose a calendar app</strong><span>Use Google Calendar on a computer, or follow the iPhone handoff to Apple Calendar.</span></li>
+          <p class="guide-topic-intro">An .ics file is a calendar file. AnimoSort turns each class into a weekly event, using your edited day, time, room or link and title. A class without a time stays out until you give it one.</p>
+          <ol class="guide-path" aria-label="Steps to make a calendar file">
+            <li><span class="guide-step-number" aria-hidden="true">1</span><strong>Choose Add to Calendar</strong><span>It is next to <strong>Save image</strong> on the timetable.</span></li>
+            <li><span class="guide-step-number" aria-hidden="true">2</span><strong>Enter the term dates</strong><span>Fill in <strong>Term starts</strong> and <strong>Term ends</strong>. Both days are included. If your EAF prints the term dates, they are filled in already, and you can still change them.</span></li>
+            <li><span class="guide-step-number" aria-hidden="true">3</span><strong>Download the file</strong><span>Choose <strong>Download calendar file</strong>, read the note, then choose <strong>Download .ics</strong>.</span></li>
           </ol>
           <figure class="guide-figure">
-            <a class="guide-figure-link" href="assets/images/animosort-calendar-handoff.png" target="_blank" rel="noopener noreferrer" aria-label="Open the calendar handoff screenshot at full size">
-              <img src="assets/images/animosort-calendar-handoff.png" alt="Focused AnimoSort calendar handoff panel with term date fields and the Export to Google Calendar button" loading="lazy" decoding="async">
+            <a class="guide-figure-link" href="assets/images/animosort-calendar-handoff.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Add to Calendar screenshot at full size">
+              <img width="1040" height="912" src="assets/images/animosort-calendar-handoff.png" alt="Add to Calendar sheet for AY 2025-2026 Term 3, with Term starts set to May 11, 2026, Term ends set to August 15, 2026, the line Weekly from Mon, May 11 to Sat, Aug 15, and the Download calendar file button" loading="lazy" decoding="async">
             </a>
-            <figcaption><strong>Focused calendar handoff.</strong><span>Enter inclusive term dates before exporting recurring events. This close-up shows the date fields and export control after a timetable is ready.</span></figcaption>
+            <figcaption><strong>Add to Calendar.</strong> Term 3 of AY 2025-2026 runs from May 11 to August 15, 2026. The line under the dates says which weeks the classes repeat. Classes outside the dates are left out.</figcaption>
           </figure>
-          <aside class="guide-callout guide-callout-primary"><strong>Meeting links can travel with the event</strong><span>For an Online class, paste the complete <code>https://</code> or <code>http://</code> meeting URL into <strong>Platform or link</strong>. AnimoSort writes it to the event’s standard <code>URL</code> field and repeats it as <code>Join link:</code> in the description. Google Calendar imports the event details, but Google decides how to display the URL. A clickable link or native Join button is not guaranteed, and the URL does not create Google Meet conference data.</span></aside>
+          <aside class="guide-callout guide-callout-primary"><strong>Meeting links can go with the event</strong><span>For an Online class, paste the full <code>https://</code> or <code>http://</code> link into <strong>Platform or link</strong>. AnimoSort writes it to the event's standard URL field and again as <code>Join link:</code> in the notes. Google Calendar decides how to show it, so a clickable link or native Join button is not guaranteed, and the link does not create a Google Meet.</span></aside>
           <div class="guide-compact-grid guide-calendar-paths">
             <article>
-              <span class="guide-mini-label">Google Calendar</span>
-              <h3>Import the file on a computer</h3>
+              <h3>Google Calendar: Import the file on a computer</h3>
               <ol class="guide-detail-list">
                 <li>Open <a class="text-link" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Google Calendar</a> on a computer.</li>
-                <li>Choose Settings, then choose Settings again.</li>
+                <li>Choose Settings, then Settings again.</li>
                 <li>In the left menu, choose Import &amp; export.</li>
-                <li>Choose Select file from your computer and select the downloaded <code>.ics</code> file.</li>
-                <li>Choose the calendar where the classes should go. Google uses your primary calendar by default.</li>
+                <li>Choose Select file from your computer and pick the downloaded <code>.ics</code> file.</li>
+                <li>Choose the calendar the classes should go to. Google uses your main calendar unless you pick another.</li>
                 <li>Choose Import.</li>
               </ol>
-              <p>Google documents this file-import flow for a computer. If you exported from an iPhone, choose Save to Files, then move the file to a computer through AirDrop, iCloud Drive, Mail, or another method you trust. The Google Calendar mobile app does not expose the same file-import menu.</p>
+              <p>Google describes this import for a computer only. The Google Calendar phone app has no file import. If you downloaded on an iPhone, choose Save to Files and move the file to a computer by AirDrop, iCloud Drive or Mail.</p>
             </article>
             <article>
-              <span class="guide-mini-label">Apple Calendar</span>
-              <h3>Use the iPhone handoff</h3>
+              <h3>Apple Calendar: Use the iPhone handoff</h3>
               <ol class="guide-detail-list">
-                <li>Tap Export to Google Calendar (.ics) in AnimoSort.</li>
-                <li>If iOS opens an import sheet such as Add All, follow the prompt and choose the destination calendar. The exact wording depends on the iOS version and browser.</li>
-                <li>If the browser offers Save to Files, open Files, open Downloads, and tap the <code>.ics</code> file. Follow the Calendar or Add All prompt if it appears.</li>
-                <li>If Files does not offer a direct import, send the file to yourself in Mail and tap the attachment. Apple documents importing an <code>.ics</code> file from Mail.</li>
+                <li>Choose <strong>Download .ics</strong> in AnimoSort.</li>
+                <li>If iOS shows an import sheet such as Add All, follow it and choose the calendar. The wording depends on the iOS version and browser.</li>
+                <li>If the browser offers Save to Files, open Files, then Downloads, and tap the <code>.ics</code> file.</li>
+                <li>If Files does not offer to add it, mail the file to yourself and tap the attachment. Apple describes importing an <code>.ics</code> file from Mail.</li>
               </ol>
-              <p>This is a one-time import. Do not choose Add Subscription Calendar for a downloaded file. Apple’s subscription option expects a calendar URL and creates a read-only subscription instead.</p>
+              <p>This is a one-time import. Do not choose Add Subscription Calendar for a downloaded file, because that option expects a calendar web address.</p>
             </article>
           </div>
-          <aside class="guide-callout"><strong>Avoid duplicates</strong><span>Import each file once. Importing the same file again can create another copy of every class.</span></aside>
+          <aside class="guide-callout"><strong>Import each file once</strong><span>Importing the same file again adds a second copy of every class.</span></aside>
           <div class="guide-topic-footer">
-            <p>Classes outside the selected dates are skipped. If no class falls inside the range, AnimoSort blocks the download so you can fix the dates. A platform name such as <code>Zoom</code> is exported as text; only a complete HTTP(S) URL is treated as a link.</p>
-            <p class="guide-calendar-links"><a class="text-link" href="https://support.google.com/calendar/answer/37118?hl=en" target="_blank" rel="noopener noreferrer">Read Google’s import instructions</a><span aria-hidden="true"> · </span><a class="text-link" href="https://support.apple.com/en-mide/guide/iphone/-iph3d1110d4/ios" target="_blank" rel="noopener noreferrer">Read Apple’s iPhone calendar guide</a></p>
+            <p>If no class falls between the dates, AnimoSort says so and does not download a file. A platform name such as Zoom goes in as text, and only a full http or https link goes in as a link.</p>
+            <ul class="guide-calendar-links">
+              <li><a class="text-link" href="https://support.google.com/calendar/answer/37118?hl=en" target="_blank" rel="noopener noreferrer">Google's import instructions</a></li>
+              <li><a class="text-link" href="https://support.apple.com/en-mide/guide/iphone/-iph3d1110d4/ios" target="_blank" rel="noopener noreferrer">Apple's iPhone Calendar guide</a></li>
+            </ul>
           </div>
         </div>
       </details>
 
-      <details class="guide-topic" id="building-codes">
+      <details class="guide-topic" id="building-codes" open>
         <summary>
-          <span class="guide-topic-heading"><span class="guide-topic-label">Room labels</span><strong>Find the building behind a room code</strong></span>
+          <span class="guide-topic-heading"><strong>Find the building behind a room code</strong></span>
           <span class="guide-topic-duration">About 1 minute</span>
           <span class="guide-disclosure" aria-hidden="true"></span>
         </summary>
         <div class="guide-topic-body">
-          <p class="guide-topic-intro"><strong>AnimoSort keeps the original room code and adds the building name when it recognizes the prefix.</strong> The list below includes the supported De La Salle University room-code families for the Manila and Laguna campuses.</p>
+          <p class="guide-topic-intro">AnimoSort keeps the room code from your EAF and adds the building name when it knows the prefix. These are the room codes it knows for the Manila and Laguna campuses.</p>
           <div class="guide-table-wrap">
             <table class="guide-building-table">
-              <caption>Supported De La Salle University building codes</caption>
+              <caption>De La Salle University building codes AnimoSort knows</caption>
               <thead>
-                <tr><th scope="col">Code</th><th scope="col">Building</th><th scope="col">Example format</th></tr>
+                <tr><th scope="col">Code</th><th scope="col">Building</th><th scope="col">Example</th></tr>
               </thead>
               <tbody>
                 <tr><th scope="row"><code>L / LS</code></th><td>Saint La Salle Hall</td><td><code>L…</code> or <code>LS…</code></td></tr>
                 <tr><th scope="row"><code>M / SM</code></th><td>Miguel Hall</td><td><code>M…</code> or <code>SM…</code></td></tr>
                 <tr><th scope="row"><code>AG / BAG</code></th><td>Brother Andrew Gonzales Building</td><td><code>AG…</code> or <code>BAG…</code></td></tr>
                 <tr><th scope="row"><code>EY / Y</code></th><td>Don Enrique Yuchengco Hall</td><td><code>EY…</code> or <code>Y…</code></td></tr>
-                <tr><th scope="row"><code>V / VL / VE</code></th><td>Velasco Hall</td><td><code>V…</code>, <code>VL…</code>, or <code>VE…</code></td></tr>
+                <tr><th scope="row"><code>V / VL / VE</code></th><td>Velasco Hall</td><td><code>V…</code>, <code>VL…</code> or <code>VE…</code></td></tr>
                 <tr><th scope="row"><code>ER / RC</code></th><td>Enrique Razon Sports Center</td><td><code>ER…</code> or <code>RC…</code></td></tr>
-                <tr><th scope="row"><code>SJ / S / J</code></th><td>St. Joseph Hall</td><td><code>SJ…</code>, <code>S…</code>, or <code>J…</code></td></tr>
+                <tr><th scope="row"><code>SJ / S / J</code></th><td>St. Joseph Hall</td><td><code>SJ…</code>, <code>S…</code> or <code>J…</code></td></tr>
                 <tr><th scope="row"><code>G / GK</code></th><td>Gokongwei Hall</td><td><code>G…</code> or <code>GK…</code></td></tr>
                 <tr><th scope="row"><code>ST / STRC</code></th><td>Science &amp; Technology Research Center</td><td><code>ST…</code> or <code>STRC…</code></td></tr>
                 <tr><th scope="row"><code>MM</code></th><td>St. Mutien Marie Hall</td><td><code>MM101</code> or <code>MM-BLACKBOX</code></td></tr>
@@ -248,16 +253,16 @@
                 <tr><th scope="row"><code>EKR</code></th><td>Enrique K. Razon Jr. Hall</td><td><code>EKR101</code></td></tr>
                 <tr><th scope="row"><code>RL</code></th><td>Richard L. Lee Engineering Technology Block</td><td><code>RL101</code></td></tr>
                 <tr><th scope="row"><code>LC1 / LC2</code></th><td>Integrated School Learning Centers</td><td><code>LC1</code> or <code>LC2</code></td></tr>
-                <tr><th scope="row"><code>WH / W / H</code></th><td>William Hall</td><td><code>WH…</code>, <code>W…</code>, or <code>H…</code></td></tr>
+                <tr><th scope="row"><code>WH / W / H</code></th><td>William Hall</td><td><code>WH…</code>, <code>W…</code> or <code>H…</code></td></tr>
                 <tr><th scope="row"><code>B</code></th><td>Bloemen Hall</td><td><code>B…</code></td></tr>
                 <tr><th scope="row"><code>C</code></th><td>Connon Hall</td><td><code>C…</code></td></tr>
               </tbody>
             </table>
           </div>
-          <aside class="guide-callout guide-callout-primary"><strong>Examples</strong><span><code>UH208</code> becomes <code>UH208 · University Hall</code>. <code>MM-BLACKBOX</code> becomes <code>MM-BLACKBOX · St. Mutien Marie Hall</code>. Both <code>LC1</code> and <code>LC2</code> use the Integrated School Learning Centers building family.</span></aside>
+          <aside class="guide-callout guide-callout-primary"><strong>Examples</strong><span><code>UH208</code> shows as UH208, University Hall. <code>MM-BLACKBOX</code> shows as MM-BLACKBOX, St. Mutien Marie Hall. <code>LC1</code> and <code>LC2</code> both belong to the Integrated School Learning Centers.</span></aside>
           <div class="guide-topic-footer">
-            <p>Unknown room prefixes stay as entered. AnimoSort does not guess a building name.</p>
-            <a class="button btn-primary" href="index.html#import-panel">Open timetable</a>
+            <p>A room code AnimoSort does not know stays as it is. It never guesses a building.</p>
+            <a class="button btn-primary" href="index.html">Open the timetable</a>
           </div>
         </div>
       </details>
@@ -265,65 +270,62 @@
 
     <section class="guide-more" aria-labelledby="guide-more-title">
       <div class="guide-section-heading">
-        <p class="import-kicker">Only if you need it</p>
         <h2 id="guide-more-title">More help</h2>
         <p>Open one answer at a time.</p>
       </div>
 
       <div class="guide-help-list">
-        <details>
-          <summary><span><strong>How do class details work?</strong><small>Colors, mode, professor, and long text</small></span><span class="guide-disclosure" aria-hidden="true"></span></summary>
+        <details open data-closed-with-js>
+          <summary><span><strong>What does a class block show?</strong><small>The order of the lines, and how long ones wrap</small></span><span class="guide-disclosure" aria-hidden="true"></span></summary>
           <div class="guide-help-answer">
-            <p>A course color applies to every meeting of that course. Professor names are optional and stay hidden when blank. Long details wrap, and the card grows to keep them inside its border.</p>
-            <p>Choose <strong>This meeting</strong> for a one-off course code, section, title, time, room, mode, or professor. Choose <strong>Paired meetings</strong> to share only the fields you change. Normal EAF differences between paired meetings are not errors. If an independent meeting conflicts with pair settings, the review lists the fields and lets you follow the pair, use this meeting’s values for both, or cancel.</p>
-            <p>Choose <strong>Automatic</strong> to restore editable details from that meeting’s EAF row. An independent meeting stays independent, and course colors remain unchanged. For an Online class, the room field is labeled <strong>Platform or link</strong>; a plain platform name stays text, while a full HTTP(S) URL can be carried into the .ics export.</p>
-            <div class="guide-card-sample" aria-label="Timetable card line order"><strong>CourseCode Section · color dot</strong><span>Course title</span><span>Room · F2F or Mode: Online</span><span>Professor, when entered</span><span>Time</span></div>
+            <p>Each block shows the course code and section, then the course title, the professor when one is set, the room and delivery, and the time. Course titles from the EAF are shown with each word capitalized, and a title you type shows as you typed it.</p>
+            <p>Nothing in a block is cut short. Long lines wrap, and every hour grows tall enough for the class with the most text, so the page scrolls when the week no longer fits the screen. A day with classes that overlap gets a wider column, and the timetable then scrolls sideways. Turn off <strong>Show full course names</strong> for a shorter timetable.</p>
           </div>
         </details>
 
-        <details>
-          <summary><span><strong>What do the reset buttons change?</strong><small>Clear only what you intend to clear</small></span><span class="guide-disclosure" aria-hidden="true"></span></summary>
+        <details open data-closed-with-js>
+          <summary><span><strong>What do the reset choices change?</strong><small>Reset only what you mean to</small></span><span class="guide-disclosure" aria-hidden="true"></span></summary>
           <div class="guide-help-answer guide-reset-list">
-            <p><strong>Reset colors</strong><span>Returns the profile to Plain or Neutral colors.</span></p>
-            <p><strong>Reset section details</strong><span>Uses the EAF’s mode and course details again, and removes shared and per-class overrides.</span></p>
-            <p><strong>Reset everything</strong><span>Does both while keeping the profile name.</span></p>
-            <p><strong>Reset this pair</strong><span>Clears the selected source section’s shared details.</span></p>
-            <p><strong>Reset this class</strong><span>Clears the selected meeting’s independent details, or all details for a single meeting.</span></p>
-            <p>The built-in <strong>Default</strong> profile cannot be deleted.</p>
+            <p><strong>Reset colors</strong><span>Puts every course back to the plain color.</span></p>
+            <p><strong>Reset section details</strong><span>Brings back the EAF's details for every class and removes your edits.</span></p>
+            <p><strong>Reset everything</strong><span>Does both and keeps the profile name.</span></p>
+            <p><strong>Reset this pair</strong><span>In Edit class, removes the edits shared by the paired meetings.</span></p>
+            <p><strong>Reset this class</strong><span>In Edit class, removes the edits on this one meeting.</span></p>
+            <p>The <strong>Default</strong> profile cannot be deleted.</p>
           </div>
         </details>
 
-        <details>
-          <summary><span><strong>Why did my EAF import fail?</strong><small>Check the file before trying again</small></span><span class="guide-disclosure" aria-hidden="true"></span></summary>
+        <details open data-closed-with-js>
+          <summary><span><strong>Why did my EAF not open?</strong><small>Check the file before you try again</small></span><span class="guide-disclosure" aria-hidden="true"></span></summary>
           <div class="guide-help-answer">
             <ul class="guide-check-list">
-              <li>Use the original official Archershub EAF PDF.</li>
-              <li>Keep the file under 1 MiB.</li>
+              <li>Use the original EAF PDF from Archershub.</li>
+              <li>Keep the file under 1 MB.</li>
               <li>Use an EAF from AY 2025-2026 Term 3 or later.</li>
-              <li>Legacy Animo.sys EAFs are not supported.</li>
+              <li>EAFs from the old Animo.sys are not supported.</li>
             </ul>
-            <a class="text-link" href="index.html#import-panel">Try the import again</a>
+            <a class="text-link" href="index.html">Try again</a>
           </div>
         </details>
 
-        <details>
-          <summary><span><strong>Where is my information stored?</strong><small>Privacy, profiles, and backups</small></span><span class="guide-disclosure" aria-hidden="true"></span></summary>
+        <details open data-closed-with-js>
+          <summary><span><strong>Where is my information kept?</strong><small>Privacy, profiles and backups</small></span><span class="guide-disclosure" aria-hidden="true"></span></summary>
           <div class="guide-help-answer">
-            <p>EAF parsing, profile validation, timetable rendering, and downloads happen in your browser. The EAF is not uploaded.</p>
-            <p>Profiles use this site’s local storage. Clearing site data removes them, so download a JSON backup for profiles you want to keep. A profile can contain any class details you entered, including a meeting URL; treat the JSON file as sensitive if the link is private.</p>
+            <p>Your EAF is processed in the browser and never uploaded or shared. Only the timetable read from it is kept in this browser, until you clear it with <strong>Clear timetable</strong> in the <strong>•••</strong> menu.</p>
+            <p>Profiles are kept in this browser too. Clearing the site's data removes them, so use <strong>Back up to file</strong> for any profile you want to keep. A backup holds the class details you typed, including any meeting link, so keep it private if the link is.</p>
           </div>
         </details>
       </div>
     </section>
 
-    <section class="guide-next panel-card">
-      <div><p class="import-kicker">Ready?</p><h2>Turn your EAF into a week.</h2></div>
-      <a class="button btn-primary" href="index.html#import-panel">Open <span class="brand-mark brand-mark--inline brand-mark--on-accent"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span></a>
+    <section class="guide-next">
+      <h2>Ready to see your week?</h2>
+      <a class="button btn-primary" href="index.html">Open <span class="brand-mark brand-mark--inline brand-mark--on-accent"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span></a>
     </section>
   </main>
 
   <script type="module">
-    import { initSiteChrome } from './assets/js/site.js';
+    import { initSiteChrome } from './assets/js/site.js?v=0.5.0';
     initSiteChrome();
 
     const taskChoices = [...document.querySelectorAll('[data-guide-target]')];
@@ -374,8 +376,11 @@
       });
     }
 
+    // Everything starts open so the page reads in full without scripting.
+    for (const answer of document.querySelectorAll('details[data-closed-with-js]')) answer.open = false;
     const initialTarget = window.location.hash.slice(1);
-    if (initialTarget) openTask(initialTarget, false);
+    const knownTarget = taskTopics.some((topic) => topic.id === initialTarget);
+    openTask(knownTarget ? initialTarget : 'make-timetable', false);
   </script>
 </body>
 </html>

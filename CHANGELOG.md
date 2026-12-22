@@ -8,6 +8,55 @@ All notable changes to AnimoSort are documented here.
 
 No changes yet.
 
+## v0.5.0 - 2026-12-22
+
+This release redesigns AnimoSort in a Liquid Glass style, turns the timetable
+into a calendar-style week view that never cuts off text, and rebuilds the saved
+image so it matches the timetable on screen.
+
+### Landing page
+
+- Rebuilds the landing page with glass controls, the bundled Playfair Display
+  italic for "at a glance.", and the import card overlapping a smaller example
+  timetable.
+- Shows clearer errors for a wrong file, a file over 1 MB, and the Facebook and
+  Instagram in-app browsers.
+
+### Timetable
+
+- Shows the week as a calendar grid with hourly lines, a today marker, a
+  current-time line, and Day, 3 days and Week views.
+- Adds Class style options: Frosted (default), Bold and Soft.
+- Shows code and section, title in title case, professor, room and delivery,
+  and time in every block. Text is never truncated: blocks and hours grow to fit
+  and the page scrolls.
+- Gives overlapping classes side-by-side lanes wide enough for their words, and
+  keeps the day headers pinned under the navigation while scrolling.
+- Opens Edit class directly when a class is tapped.
+- Moves Save image, Add to Calendar, Image colors and the more menu into the
+  "Your week is ready." card from 720px wide; phones keep a floating toolbar.
+- Remembers the last timetable on the device, adds Undo for resets and
+  clearing, and renames Randomize to "Shuffle colors" with Undo.
+
+### Add to Calendar
+
+- Prefills the term start and end dates when the EAF states them, and limits
+  manual dates to the academic year.
+
+### Saved image
+
+- Rebuilds the PNG to match the timetable: same grid, colours, class style and
+  full block text, with no today marker or current-time line.
+- Lowers the scale for very tall schedules so the image stays within the iOS
+  Safari canvas limit, and reports an error instead of saving a blank file.
+
+### Pages and tests
+
+- Rebuilds About and How to use in the new style with updated screenshots.
+- Adds tests for term dates, title case, the stored last timetable, a strict
+  no-truncation check, and an end-to-end check that the saved image follows the
+  settings chosen on the site.
+
 ## v0.4.7 - 2026-09-07
 
 This release restores full high-resolution sharpness to PNG timetable exports,

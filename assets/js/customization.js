@@ -1,4 +1,4 @@
-import { DAY_ORDER, DAY_SET, expandLocation } from './eaf-parser.js';
+import { DAY_ORDER, DAY_SET, expandLocation } from './eaf-parser.js?v=0.5.0';
 
 /** @typedef {'f2f'|'online'} SectionMode */
 /** @typedef {'generated'|'plain'} DefaultColorMode */

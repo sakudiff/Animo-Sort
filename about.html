@@ -6,9 +6,10 @@
   <title>About AnimoSort - The data was already there</title>
   <meta name="description" content="Why AnimoSort turns your De La Salle University Enrollment Assessment Form into a readable weekly timetable.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#edf2ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#050706" media="(prefers-color-scheme: dark)">
   <script>
+    document.documentElement.classList.add('js');
     (function() {
       try {
         const theme = localStorage.getItem('animosort_theme');
@@ -16,7 +17,7 @@
       } catch (error) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=0.4.8">
+  <link rel="stylesheet" href="styles.css?v=0.5.0">
 </head>
 <body>
   <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
@@ -50,88 +51,83 @@
 
   <main class="guide-shell about-shell" id="top">
     <section class="guide-hero about-hero">
-      <p class="import-kicker">About <span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span></p>
-      <h1>The schedule was already <em>in the data.</em></h1>
-      <p>Why this small, local tool exists - and what it does with the EAF you already have.</p>
+      <h1>The schedule was already in the data.</h1>
+      <p>Why this small tool exists, and what it does with the EAF you already have.</p>
     </section>
 
     <section class="story-panel" id="story" aria-labelledby="story-heading">
-      <div class="story-card reveal">
+      <div class="story-card">
         <div class="story-heading">
-          <div>
-            <p class="story-kicker">The data was already there</p>
-            <h2 id="story-heading">Tired of Archershub's idea of a schedule?</h2>
-            <p class="panel-sub">We were too.</p>
-          </div>
-          <p class="story-heading-note">A timetable-sized space. No timetable. And when the rows do appear, chronology is apparently optional.</p>
+          <h2 id="story-heading">Tired of Archershub's idea of a schedule?</h2>
+          <p class="story-heading-note">We were too. The Schedule page has room for a timetable and no timetable in it. When the rows do appear, they come in the order they were received, not the order of the week.</p>
         </div>
-        <div class="story-content">
-          <div class="story-argument">
-            <div>
-              <h3>Your EAF already knows when class starts.</h3>
-            </div>
-            <div>
-              <p>An Enrollment Assessment Form (EAF) is the official proof of enrollment issued by De La Salle University through Archershub. It holds your enrolled courses, schedule blocks, sections, and room assignments.</p>
-              <p class="story-lead"><span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span> reads that exact information and draws the week it was supposed to be.</p>
-            </div>
-          </div>
 
-          <div class="story-proof-flow">
-            <article class="story-before">
-              <div class="story-card-bar"><span>Archershub output</span><span>before</span></div>
-              <div class="story-source-stage">
-                <img class="story-source-screen" src="assets/images/archershub-schedule-example.png" alt="Archershub Schedule page showing an empty timetable area">
-                <div class="story-ghost-schedule" aria-label="Annotated example of the Term 3 course rows in received order that could have filled the empty timetable area">
-                  <div class="story-ghost-head"><span>If it had been populated</span><span>received order</span></div>
-                  <div class="story-ghost-row"><code>COBFSFM</code><time>TUE · 09:15 AM</time></div>
-                  <div class="story-ghost-row"><code>FINARTS</code><time>TUE · 02:30 PM</time></div>
-                  <div class="story-ghost-row"><code>ECONMAC</code><time>MON · 09:15 AM</time></div>
-                  <div class="story-ghost-row"><code>LASARES3</code><time>WED · 02:00 PM</time></div>
-                  <div class="story-ghost-row"><code>DATA102</code><time>MON · 11:00 AM</time></div>
-                  <div class="story-ghost-row"><code>FININPM</code><time>WED · 11:00 AM</time></div>
-                  <div class="story-ghost-row"><code>GEETHIC</code><time>TUE · 11:00 AM</time></div>
-                  <div class="story-ghost-row"><code>FINSTAD</code><time>TUE · 12:45 PM</time></div>
-                  <div class="story-ghost-note">The room was there. The chronology wasn't.</div>
-                </div>
+        <div class="story-argument">
+          <h3>Your EAF already knows when class starts.</h3>
+          <p>An Enrollment Assessment Form (EAF) is the official proof of enrollment that De La Salle University issues through Archershub. It lists your courses, sections, meeting days and times, and rooms.</p>
+          <p><span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span> reads that same information and draws the week it describes.</p>
+        </div>
+
+        <div class="story-proof-flow">
+          <article class="story-before" aria-labelledby="story-before-title">
+            <h3 class="story-panel-title" id="story-before-title">Before, on Archershub</h3>
+            <div class="story-source-stage">
+              <img width="3338" height="1476" class="story-source-screen" src="assets/images/archershub-schedule-example.png" alt="Archershub Schedule page showing an empty timetable area">
+              <div class="story-ghost-schedule">
+                <p class="story-ghost-head">The same courses, in the order Archershub lists them</p>
+                <ol class="story-ghost-list">
+                  <li><code>COBFSFM</code><span>Tue 9:15 AM</span></li>
+                  <li><code>FINARTS</code><span>Tue 2:30 PM</span></li>
+                  <li><code>ECONMAC</code><span>Mon 9:15 AM</span></li>
+                  <li><code>LASARES3</code><span>Wed 2:00 PM</span></li>
+                  <li><code>DATA102</code><span>Mon 11:00 AM</span></li>
+                  <li><code>FININPM</code><span>Wed 11:00 AM</span></li>
+                  <li><code>GEETHIC</code><span>Tue 11:00 AM</span></li>
+                  <li><code>FINSTAD</code><span>Tue 12:45 PM</span></li>
+                </ol>
+                <p class="story-ghost-note">The rooms were there. The order of the week was not.</p>
               </div>
-              <button class="story-source-receipt" id="story-source-receipt" type="button" aria-controls="story-source-dialog" aria-label="Expand the supplied Archershub Schedule screenshot">
-                <span class="story-source-thumb"><img src="assets/images/archershub-schedule-example.png" alt=""></span>
-                <span class="story-source-copy"><strong>Source receipt</strong><span>Click to expand</span> · supplied Archershub Schedule screenshot</span>
-              </button>
-              <p class="story-source-caption">This is what the Schedule page shows in the supplied example: timetable-sized space, with “Time Table has not been Created” where the week should be.</p>
-            </article>
+            </div>
+            <button class="story-source-receipt" id="story-source-receipt" type="button" aria-controls="story-source-dialog">
+              <span class="story-source-thumb"><img width="3338" height="1476" src="assets/images/archershub-schedule-example.png" alt=""></span>
+              <span class="story-source-copy"><strong>See the Archershub screenshot</strong><span>The Schedule page in the example, at full size</span></span>
+            </button>
+            <p class="story-source-caption">In the example, the Schedule page says “Time Table has not been Created” where the week should be.</p>
+          </article>
 
-            <div class="story-bridge"><strong>same EAF</strong><div class="story-bridge-line"></div><small>read · normalize · sort</small></div>
+          <figure class="story-after">
+            <h3 class="story-panel-title">After, in <span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span></h3>
+            <button class="story-output-trigger" id="story-output-trigger" type="button" aria-controls="story-output-dialog" aria-label="Open the AnimoSort sample timetable at full size">
+              <img width="2800" height="1482" id="story-demo-output" class="story-demo-output" src="assets/images/animosort-schedule-export.png" alt="AnimoSort Term 3 timetable showing eight courses and fifteen meetings">
+            </button>
+            <figcaption>The same EAF as a week: 8 courses and 15 meetings. Select the picture to open it at full size. The professor names in it are made up for this example.</figcaption>
+          </figure>
+        </div>
 
-            <figure class="story-after">
-              <div class="story-card-bar"><span><span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span> output</span><span>after</span></div>
-              <button class="story-output-trigger" id="story-output-trigger" type="button" aria-controls="story-output-dialog" aria-label="Expand the AnimoSort sample timetable">
-                <img id="story-demo-output" class="story-demo-output" src="assets/images/animosort-schedule-export.png" alt="AnimoSort Term 3 timetable showing eight courses and fifteen meetings with fictional demonstration professor names">
-              </button>
-              <figcaption><span><strong>Current output sample</strong> from <span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span>'s export pipeline</span><span>Click the timetable to expand · 8 courses · 15 meetings · fictional professor labels</span></figcaption>
-            </figure>
-          </div>
+        <ul class="story-facts">
+          <li><strong>The same schedule</strong><span>Courses, days, times and rooms come from the example EAF.</span></li>
+          <li><strong>Made-up professor names</strong><span>The names in the sample image are examples, not De La Salle University faculty data.</span></li>
+          <li><strong>Stays on your device</strong><span>No account, no upload, and no AI reads your EAF. Only the timetable read from it is kept in this browser, until you clear it.</span></li>
+        </ul>
 
-          <div class="story-answer"><strong class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></strong><p>The same enrollment schedule, finally arranged as a week.</p></div>
-          <div class="story-facts"><div><strong>Same EAF schedule</strong><span>Courses, days, times, and rooms follow the supplied sample.</span></div><div><strong>Fictional labels</strong><span>Professor names in this demonstration image are presentation values, not De La Salle University faculty data.</span></div><div><strong>Local by design</strong><span>No account, server upload, or AI reading your EAF.</span></div></div>
-          <div class="story-footer-copy"><p>Want to verify the privacy guarantees, run a security audit, or host this yourself? Inspect the full source code and contribute on <a class="text-link" href="https://github.com/sakudiff/Animo-Sort" target="_blank" rel="noopener noreferrer">GitHub</a>.</p><p class="story-punchline"><strong>Your timetable has now been created.</strong></p><p class="story-ps"><em>P.S. Yes, course colors are customizable. Click any course dot, pick pastel presets, shuffle them, or type your own hex codes.</em></p></div>
+        <div class="story-footer-copy">
+          <p>To check how your data is handled, audit the code, or host <span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span> yourself, read the source on <a class="text-link" href="https://github.com/sakudiff/Animo-Sort" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+          <p class="story-punchline">Your timetable has now been created.</p>
+          <p>And yes, the colors are yours to choose. Tap a class, open More details, and pick a preset or type a hex code, or shuffle every course at once.</p>
         </div>
       </div>
     </section>
 
     <section class="architecture-section" id="pipeline" aria-labelledby="pipeline-heading">
       <div class="architecture-heading">
-        <div>
-          <p class="story-kicker">The path from file to week</p>
-          <h2 id="pipeline-heading">What happens after you choose your EAF?</h2>
-        </div>
-        <p>Follow the real browser-side pipeline - from the official PDF to the timetable, reusable customization profile, PNG, and calendar handoff.</p>
+        <h2 id="pipeline-heading">What happens after you choose your EAF?</h2>
+        <p>Follow the path inside your browser, from the official PDF to the timetable, your saved profile, the image and the calendar file.</p>
       </div>
       <div class="architecture-viewer architecture-viewer--desktop">
         <iframe
           class="architecture-viewer-frame"
           data-src="assets/animosort-workflow.html?present=1"
-          title="Interactive AnimoSort EAF-to-week pipeline diagram"
+          title="Interactive diagram of how AnimoSort turns an EAF into a week"
           loading="lazy"
           allowfullscreen></iframe>
       </div>
@@ -139,32 +135,32 @@
         <iframe
           class="architecture-viewer-frame"
           data-src="assets/animosort-workflow-mobile.html?embed=1"
-          title="AnimoSort EAF-to-week pipeline diagram"
+          title="Diagram of how AnimoSort turns an EAF into a week"
           loading="lazy"
           allowfullscreen></iframe>
       </div>
-      <p class="architecture-note">The diagram is interactive: use the viewer controls to inspect the path, then <a class="text-link" id="architecture-full-link" href="assets/animosort-workflow.html" target="_blank" rel="noopener noreferrer">open the full Archify diagram</a> for the complete viewer and exports. The <a class="text-link" href="https://github.com/sakudiff/Animo-Sort/tree/dev/assets" target="_blank" rel="noopener noreferrer">diagram source code is on GitHub</a>.</p>
+      <p class="architecture-note">Use the controls in the diagram to step through it, or <a class="text-link" id="architecture-full-link" href="assets/animosort-workflow.html" target="_blank" rel="noopener noreferrer">open the full diagram</a> to see it larger and export it. The <a class="text-link" href="https://github.com/sakudiff/Animo-Sort/tree/dev/assets" target="_blank" rel="noopener noreferrer">diagram's source is on GitHub</a>.</p>
     </section>
 
     <dialog class="story-source-dialog" id="story-source-dialog" aria-labelledby="story-source-dialog-title">
       <button class="story-source-close" id="story-source-close" type="button">Close</button>
       <figure>
-        <img src="assets/images/archershub-schedule-example.png" alt="Expanded Archershub Schedule screenshot">
-        <figcaption><strong id="story-source-dialog-title">Source receipt · Archershub Schedule page</strong>This is what Archershub's Schedule page looks like in the supplied example: the timetable area is present, but the portal reports that the timetable has not been created. The public view uses a cropped presentation; unrelated account details are not part of the story.</figcaption>
+        <img width="3338" height="1476" src="assets/images/archershub-schedule-example.png" alt="Expanded Archershub Schedule screenshot">
+        <figcaption><strong id="story-source-dialog-title">The Archershub Schedule page</strong>In this example, the page has space for a timetable, but says the timetable has not been created. The picture is cropped so no account details show.</figcaption>
       </figure>
     </dialog>
 
     <dialog class="story-source-dialog story-output-dialog" id="story-output-dialog" aria-labelledby="story-output-dialog-title">
       <button class="story-source-close" id="story-output-close" type="button">Close</button>
       <figure>
-        <img id="story-output-dialog-image" src="assets/images/animosort-schedule-export.png" alt="Expanded AnimoSort Term 3 timetable with fictional demonstration professor names">
-        <figcaption><strong id="story-output-dialog-title"><span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span> output · Term 3 timetable</strong>This supplied image shows the weekly view <span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span> creates from the Term 3 schedule. Its professor names are fictional demonstration labels.</figcaption>
+        <img width="2800" height="1482" id="story-output-dialog-image" src="assets/images/animosort-schedule-export.png" alt="Expanded AnimoSort Term 3 timetable">
+        <figcaption><strong id="story-output-dialog-title">The Term 3 timetable from <span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span></strong>This image shows the week <span class="brand-mark brand-mark--inline"><span class="brand-animo">Animo</span><span class="brand-sort">Sort</span></span> made from the Term 3 example.</figcaption>
       </figure>
     </dialog>
   </main>
 
   <script type="module">
-    import { initSiteChrome } from './assets/js/site.js';
+    import { initSiteChrome } from './assets/js/site.js?v=0.5.0';
     initSiteChrome();
 
     const architectureFrames = document.querySelectorAll('.architecture-viewer-frame');
@@ -199,6 +195,6 @@
     });
     syncArchitectureTheme();
   </script>
-  <script type="module" src="assets/js/story-demo.js"></script>
+  <script type="module" src="assets/js/story-demo.js?v=0.5.0"></script>
 </body>
 </html>

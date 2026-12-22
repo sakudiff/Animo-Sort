@@ -6,6 +6,8 @@ import {
   escapeIcsText,
   foldIcsLine,
   formatIcsCalendar,
+  formatWeeklyRange,
+  getAcademicYearWindow,
   getFirstOccurrenceDate,
   getLastOccurrenceDate,
   parseCalendarDate,
@@ -270,4 +272,25 @@ test('escapes iCalendar text and folds at UTF-8 octet boundaries', () => {
   assert.ok(folded.length > 1);
   assert.ok(folded.every((line) => new TextEncoder().encode(line).length <= 75));
   assert.ok(folded.slice(1).every((line) => line.startsWith(' ')));
+});
+
+test('academic year window runs from June 1 to August 31 of the next year', () => {
+  assert.deepEqual(getAcademicYearWindow('AY 2026-2027 Term 1'), {
+    label: 'AY 2026-2027',
+    rangeText: 'Jun 1, 2026 to Aug 31, 2027',
+    min: '2026-06-01',
+    max: '2027-08-31',
+  });
+  assert.equal(getAcademicYearWindow('AY 2026-2028 Term 1'), null);
+  assert.equal(getAcademicYearWindow('Term 1'), null);
+  assert.equal(getAcademicYearWindow(undefined), null);
+});
+
+test('weekly range text names the weekday and adds the year only across years', () => {
+  assert.equal(formatWeeklyRange('2026-09-07', '2026-12-12'), 'Weekly from Mon, Sep 7 to Sat, Dec 12');
+  assert.equal(
+    formatWeeklyRange('2026-12-07', '2027-03-13'),
+    'Weekly from Mon, Dec 7, 2026 to Sat, Mar 13, 2027',
+  );
+  assert.throws(() => formatWeeklyRange('2026-02-30', '2026-03-01'), CalendarExportError);
 });

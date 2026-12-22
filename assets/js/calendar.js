@@ -1,11 +1,11 @@
-import { DAY_ORDER } from './eaf-parser.js';
+import { DAY_ORDER } from './eaf-parser.js?v=0.5.0';
 import {
   formatMeetingMetadataLines,
   normalizeCourseCode,
   normalizeSection,
   resolveMeetingCustomization,
   resolveScheduleEntries,
-} from './customization.js';
+} from './customization.js?v=0.5.0';
 
 const CALENDAR_TIMEZONE = 'Asia/Manila';
 const MANILA_OFFSET_MINUTES = 8 * 60;
@@ -113,6 +113,37 @@ export function getLastOccurrenceDate(endDate, dayCode) {
 
 function formatDate(date) {
   return `${String(date.getUTCFullYear()).padStart(4, '0')}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`;
+}
+
+// Most EAFs do not state term dates, so the date pickers allow the whole
+// academic year: June 1 of the first year through August 31 of the second,
+// which covers Term 1 through Term 3 and the short break around them.
+export function getAcademicYearWindow(session) {
+  const match = /\bAY\s+(\d{4})-(\d{4})\b/i.exec(String(session || ''));
+  if (!match) return null;
+  const firstYear = Number(match[1]);
+  const secondYear = Number(match[2]);
+  if (secondYear !== firstYear + 1) return null;
+  return {
+    label: `AY ${firstYear}-${secondYear}`,
+    rangeText: `Jun 1, ${firstYear} to Aug 31, ${secondYear}`,
+    min: `${firstYear}-06-01`,
+    max: `${secondYear}-08-31`,
+  };
+}
+
+const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function formatShortDate(value, withYear = false) {
+  const date = parseCalendarDate(value);
+  const text = `${WEEKDAY_SHORT[date.getUTCDay()]}, ${MONTH_SHORT[date.getUTCMonth()]} ${date.getUTCDate()}`;
+  return withYear ? `${text}, ${date.getUTCFullYear()}` : text;
+}
+
+export function formatWeeklyRange(startDate, endDate) {
+  const crossesYear = startDate.slice(0, 4) !== endDate.slice(0, 4);
+  return `Weekly from ${formatShortDate(startDate, crossesYear)} to ${formatShortDate(endDate, crossesYear)}`;
 }
 
 function formatIcsDate(date) {
